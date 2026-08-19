@@ -51,7 +51,7 @@ function App() {
               if (!token) return;
   
               const res = await axios.get(
-                  "http:// https:/brainboost-backend-xh86.onrender.com/me",
+                  "https://brainboost-backend-xh86.onrender.com/me",
                   {
                       headers: {
                           Authorization: `Bearer ${token}`
