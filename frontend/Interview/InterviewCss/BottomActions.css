@@ -1,0 +1,75 @@
+.bottom-actions{
+
+    margin-top:30px;
+
+}
+
+.submit-btn,
+
+.next-btn{
+
+    width:100%;
+
+    padding:16px;
+
+    border:none;
+
+    outline:none;
+
+    cursor:pointer;
+
+    border-radius:14px;
+
+    color:white;
+
+    font-size:17px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.submit-btn{
+
+    background:linear-gradient(
+        135deg,
+        #6C63FF,
+        #8B5CF6
+    );
+
+}
+
+.submit-btn:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:0 12px 24px rgba(108,99,255,.35);
+
+}
+
+.next-btn{
+
+    background:linear-gradient(
+        135deg,
+        #10B981,
+        #059669
+    );
+
+}
+
+.next-btn:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:0 12px 24px rgba(16,185,129,.35);
+
+}
+
+.submit-btn:disabled{
+
+    opacity:.7;
+
+    cursor:not-allowed;
+
+}

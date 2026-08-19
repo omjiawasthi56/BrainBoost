@@ -1,0 +1,257 @@
+.message-row{
+
+    width:100%;
+
+    display:flex;
+
+    align-items:flex-end;
+
+    gap:14px;
+
+    margin-bottom:28px;
+
+    animation:fadeIn .25s ease;
+
+}
+
+.message-row.user{
+
+    justify-content:flex-end;
+
+}
+
+.message-row.bot{
+
+    justify-content:flex-start;
+
+}
+
+/* ---------------- Avatar ---------------- */
+
+.message-avatar{
+
+    width:42px;
+
+    height:42px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-shrink:0;
+
+    font-size:18px;
+
+}
+
+.bot-avatar{
+
+    background:#6C63FF;
+
+    color:white;
+
+    box-shadow:0 4px 12px rgba(108,99,255,.25);
+
+}
+
+.user-avatar{
+
+    background:#202123;
+
+    color:white;
+
+}
+
+/* ---------------- Content ---------------- */
+
+.message-content{
+
+    display:flex;
+
+    flex-direction:column;
+
+    max-width:72%;
+
+}
+
+/* ---------------- Bubble ---------------- */
+
+.message-bubble{
+
+    padding:16px 20px;
+
+    border-radius:20px;
+
+    font-size:15px;
+
+    line-height:1.7;
+
+    word-break:break-word;
+
+    white-space:pre-wrap;
+
+    transition:.25s;
+
+}
+
+.message-bubble p{
+
+    margin:0;
+
+}
+
+/* ---------------- User ---------------- */
+
+.user-bubble{
+
+    background:linear-gradient(135deg,#6C63FF,#5B52E8);
+
+    color:white;
+
+    border-bottom-right-radius:6px;
+
+}
+
+/* ---------------- Bot ---------------- */
+
+.bot-bubble{
+
+    background:white;
+
+    color:#202123;
+
+    border:1px solid #ececec;
+
+    border-bottom-left-radius:6px;
+
+    box-shadow:0 4px 14px rgba(0,0,0,.05);
+
+}
+
+/* ---------------- Footer ---------------- */
+
+.message-footer{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    margin-top:8px;
+
+    padding:0 6px;
+
+}
+
+.message-row.user .message-footer{
+
+    justify-content:flex-end;
+
+}
+
+.message-row.bot .message-footer{
+
+    justify-content:flex-start;
+
+}
+
+.message-time{
+
+    font-size:12px;
+
+    color:#888;
+
+}
+
+/* ---------------- Copy Button ---------------- */
+
+.copy-btn{
+
+    width:30px;
+
+    height:30px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:transparent;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    cursor:pointer;
+
+    color:#777;
+
+    transition:.25s;
+
+}
+
+.copy-btn:hover{
+
+    background:#f2f2f2;
+
+    color:#111;
+
+}
+
+/* ---------------- Animation ---------------- */
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(10px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ---------------- Mobile ---------------- */
+
+@media(max-width:768px){
+
+    .message-content{
+
+        max-width:85%;
+
+    }
+
+    .message-avatar{
+
+        width:36px;
+
+        height:36px;
+
+        font-size:16px;
+
+    }
+
+    .message-bubble{
+
+        font-size:14px;
+
+        padding:14px 16px;
+
+    }
+
+}

@@ -1,0 +1,6 @@
+.App{
+     background:
+    radial-gradient(circle at 10% 20%, rgba(91, 88, 255, 0.12), transparent 28%),
+    radial-gradient(circle at 90% 80%, rgba(123, 92, 255, 0.1), transparent 30%),
+    #1929dd0e;
+}

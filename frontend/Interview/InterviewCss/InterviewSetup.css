@@ -1,0 +1,315 @@
+/* ===========================
+   PAGE
+=========================== */
+
+.interview-setup-page{
+
+    min-height:100vh;
+
+    width:100vw;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:40px 20px;
+
+    background:
+    linear-gradient(
+    135deg,
+    #333946 0%,
+    #1d2b4a 45%,
+    #123582 100%
+    );
+
+}
+
+/* ===========================
+   CARD
+=========================== */
+
+.interview-setup-card{
+
+    width:100%;
+
+    max-width:670px;
+
+    background:rgba(132, 141, 15, 0.142);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    border-radius:24px;
+
+    padding:40px;
+
+    box-shadow:
+    0 20px 60px rgba(0,0,0,.35);
+
+    animation:fadeUp .4s ease;
+
+}
+
+/* ===========================
+   TITLE
+=========================== */
+
+.interview-setup-card h1{
+
+    font-size:38px;
+
+    margin-bottom:12px;
+
+    color:rgb(221, 227, 236);
+
+}
+
+.interview-setup-card p{
+
+    color:#e0e5eb;
+
+    line-height:1.8;
+
+    margin-bottom:35px;
+
+}
+
+/* ===========================
+   LABEL
+=========================== */
+
+.interview-setup-card label{
+
+    display:block;
+
+    margin-top:22px;
+
+    margin-bottom:10px;
+
+    color:white;
+
+    font-weight:600;
+
+}
+option{
+    background-color: #141e34;
+    color: white;
+}
+
+/* ===========================
+   INPUT
+=========================== */
+
+.interview-setup-card select{
+
+    width:100%;
+
+    padding:14px 18px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:12px;
+
+    font-size:16px;
+
+    background:#dae0e9a6;
+
+    box-sizing:border-box;
+
+}
+
+/* ===========================
+   BUTTON GROUP
+=========================== */
+
+.radio-group{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:12px;
+
+}
+
+/* ===========================
+   OPTION BUTTON
+=========================== */
+
+.radio-btn{
+
+    width: 31.7%;
+
+    border-radius:12px;
+
+    border:1px solid rgba(255,255,255,.25);
+
+    background:rgba(255,255,255,.05);
+
+    color:white;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+    font-weight:400;
+    font-size:20px;
+    
+
+}
+
+.radio-btn:hover{
+
+    transform:translateY(-2px);
+
+    background:rgba(255,255,255,.12);
+
+}
+
+.radio-btn.active{
+
+    background:rgba(51, 104, 165, 0.283);
+
+    /* border-color:#6C63FF; */
+
+}
+
+
+
+
+/* ===========================
+   ESTIMATE
+=========================== */
+
+.estimate-box{
+
+    margin-top:35px;
+
+    padding:18px;
+
+    border-radius:14px;
+
+    background:rgba(108,99,255,.12);
+
+    color:white;
+
+    font-size:17px;
+
+}
+
+.estimate-box span{
+
+    color:#8bffb4;
+
+    font-weight:700;
+
+}
+
+/* ===========================
+   START BUTTON
+=========================== */
+
+.start-btn{
+
+    width:100%;
+
+    margin-top:30px;
+
+    padding:17px;
+
+    border:none;
+
+    border-radius:14px;
+
+    cursor:pointer;
+
+    background:#6C63FF;
+
+    color:white;
+
+    font-size:17px;
+
+    font-weight:700;
+
+    transition:.3s;
+
+}
+
+.start-btn:hover{
+
+    background:#5a50f5;
+
+    transform:translateY(-2px);
+
+}
+
+.start-btn:disabled{
+
+    opacity:.7;
+
+    cursor:not-allowed;
+
+}
+
+/* ===========================
+   ANIMATION
+=========================== */
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ===========================
+   MOBILE
+=========================== */
+
+@media(max-width:768px){
+
+    .interview-setup-card{
+
+        padding:28px;
+
+    }
+
+    .interview-setup-card h1{
+
+        font-size:30px;
+
+    }
+
+    .radio-group{
+
+        gap:10px;
+
+    }
+
+    .radio-btn{
+
+        flex:1;
+
+        min-width:110px;
+
+    }
+
+}

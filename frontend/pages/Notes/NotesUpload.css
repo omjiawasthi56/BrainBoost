@@ -1,0 +1,753 @@
+* {
+  box-sizing: border-box;
+}
+
+.notes-upload-page {
+  min-height: 100vh;
+  width: 100vw;
+  background:
+    radial-gradient(
+      circle at 10% 0%,
+      rgba(92, 82, 255, 0.12),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 90% 20%,
+      rgba(0, 194, 255, 0.08),
+      transparent 28%
+    ),
+    #070812;
+
+  color: #ffffff;
+  padding: 35px 25px 60px;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.upload-header {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  border: none;
+  background: transparent;
+
+  color: #aeb5d6;
+  font-size: 14px;
+
+  cursor: pointer;
+  padding: 8px 0;
+
+  transition: 0.2s;
+}
+
+.back-button:hover {
+  color: #ffffff;
+  transform: translateX(-3px);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  margin-top: 28px;
+}
+
+.header-icon {
+  width: 58px;
+  height: 58px;
+
+  border-radius: 17px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    linear-gradient(
+      135deg,
+      #7167ff,
+      #4d8dff
+    );
+
+  box-shadow:
+    0 10px 35px
+    rgba(92, 82, 255, 0.25);
+
+  font-size: 27px;
+}
+
+.header-content h1 {
+  font-size: 32px;
+  margin: 0 0 7px;
+  letter-spacing: -0.7px;
+}
+
+.header-content p {
+  margin: 0;
+  color: #9299b9;
+  font-size: 14px;
+}
+
+/* =========================================
+   CONTAINER
+========================================= */
+
+.upload-container {
+  max-width: 1100px;
+  margin: 30px auto 0;
+}
+
+.upload-card {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  gap: 35px;
+
+  padding: 32px;
+
+  background: rgba(17, 20, 37, 0.94);
+
+  border: 1px solid #252a46;
+  border-radius: 26px;
+
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.25);
+
+  backdrop-filter: blur(12px);
+}
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.section-heading {
+  display: flex;
+  gap: 14px;
+
+  margin-bottom: 25px;
+}
+
+.section-heading > span {
+  width: 34px;
+  height: 34px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 10px;
+
+  background: #1e2340;
+
+  color: #818cff;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.section-heading h2 {
+  margin: 0 0 5px;
+
+  font-size: 19px;
+}
+
+.section-heading p {
+  margin: 0;
+
+  color: #7f87a8;
+
+  font-size: 13px;
+}
+
+/* =========================================
+   FORM
+========================================= */
+
+.form-group {
+  position: relative;
+  margin-bottom: 21px;
+}
+
+.form-group label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  margin-bottom: 9px;
+
+  color: #d8dbed;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.form-group label span {
+  color: #7770ff;
+}
+
+.form-group label small {
+  margin-left: auto;
+
+  color: #6f7695;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+
+  border: 1px solid #292f4d;
+  border-radius: 13px;
+
+  background: #0c0f1e;
+
+  color: #ffffff;
+
+  padding: 14px 15px;
+
+  outline: none;
+
+  font-family: inherit;
+  font-size: 14px;
+
+  transition: 0.25s;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #565d7b;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #6e6aff;
+
+  box-shadow:
+    0 0 0 3px
+    rgba(110, 106, 255, 0.1);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 125px;
+}
+
+.character-count {
+  position: absolute;
+
+  right: 12px;
+  bottom: 9px;
+
+  color: #555c78;
+
+  font-size: 10px;
+}
+
+/* =========================================
+   DROP ZONE
+========================================= */
+
+.drop-zone {
+  min-height: 285px;
+
+  border: 1.5px dashed #343b61;
+
+  border-radius: 20px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(29, 33, 58, 0.6),
+      rgba(10, 13, 27, 0.7)
+    );
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  cursor: pointer;
+
+  padding: 30px;
+
+  transition: 0.3s;
+}
+
+.drop-zone:hover,
+.drop-zone.drag-active {
+  border-color: #7770ff;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(67, 61, 150, 0.18),
+      rgba(10, 13, 27, 0.8)
+    );
+
+  transform: translateY(-2px);
+}
+
+.upload-icon {
+  width: 68px;
+  height: 68px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 19px;
+
+  background: #1d2140;
+
+  color: #7f7aff;
+
+  font-size: 31px;
+
+  margin-bottom: 17px;
+}
+
+.drop-zone h3 {
+  margin: 0 0 7px;
+
+  font-size: 17px;
+}
+
+.drop-zone p {
+  margin: 0 0 13px;
+
+  color: #777f9e;
+
+  font-size: 13px;
+}
+
+.file-limit {
+  padding: 6px 11px;
+
+  border-radius: 20px;
+
+  background: #171b32;
+
+  color: #69718f;
+
+  font-size: 10px;
+}
+
+/* =========================================
+   SELECTED FILE
+========================================= */
+
+.selected-file {
+  min-height: 285px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 16px;
+
+  padding: 25px;
+
+  border-radius: 20px;
+
+  background: #0d1020;
+
+  border: 1px solid #2b3151;
+}
+
+.file-icon {
+  width: 62px;
+  height: 70px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 13px;
+
+  background: #271b27;
+
+  color: #ff718b;
+
+  font-size: 28px;
+}
+
+.file-details {
+  min-width: 0;
+  flex: 1;
+}
+
+.file-details h3 {
+  margin: 0 0 8px;
+
+  font-size: 14px;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-details p {
+  margin: 0;
+
+  color: #777f9d;
+
+  font-size: 12px;
+}
+
+.remove-file {
+  width: 35px;
+  height: 35px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #333751;
+
+  border-radius: 10px;
+
+  background: #181b2e;
+
+  color: #9ca3c5;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.remove-file:hover {
+  background: #321b24;
+  color: #ff6e86;
+  border-color: #663040;
+}
+
+/* =========================================
+   PROGRESS
+========================================= */
+
+.progress-wrapper {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  margin-top: 15px;
+}
+
+.progress-track {
+  height: 6px;
+
+  flex: 1;
+
+  background: #242943;
+
+  border-radius: 10px;
+
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+
+  border-radius: inherit;
+
+  background:
+    linear-gradient(
+      90deg,
+      #6c63ff,
+      #5d9cff
+    );
+
+  transition: width 0.2s;
+}
+
+.progress-wrapper span {
+  color: #8991ff;
+  font-size: 11px;
+}
+
+/* =========================================
+   INFO
+========================================= */
+
+.upload-info {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 11px;
+
+  margin-top: 15px;
+
+  padding: 14px;
+
+  border-radius: 13px;
+
+  background: #0d1020;
+
+  border: 1px solid #222743;
+}
+
+.upload-info > div {
+  color: #7c78ff;
+
+  font-size: 17px;
+}
+
+.upload-info p {
+  margin: 0;
+
+  color: #707896;
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.upload-info strong {
+  color: #a5a9c3;
+}
+
+/* =========================================
+   MESSAGES
+========================================= */
+
+.message {
+  grid-column: 1 / -1;
+
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  padding: 13px 15px;
+
+  border-radius: 12px;
+
+  font-size: 13px;
+}
+
+.error-message {
+  background: #27151c;
+
+  border: 1px solid #4a2631;
+
+  color: #ff788e;
+}
+
+.success-message {
+  background: #12261f;
+
+  border: 1px solid #214b3d;
+
+  color: #65d6ad;
+}
+
+/* =========================================
+   ACTIONS
+========================================= */
+
+.upload-actions {
+  grid-column: 1 / -1;
+
+  display: flex;
+  justify-content: flex-end;
+
+  gap: 12px;
+
+  padding-top: 5px;
+
+  border-top: 1px solid #222640;
+}
+
+.cancel-button,
+.upload-submit {
+  height: 47px;
+
+  padding: 0 22px;
+
+  border-radius: 12px;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.25s;
+}
+
+.cancel-button {
+  background: transparent;
+
+  border: 1px solid #303652;
+
+  color: #969db9;
+}
+
+.cancel-button:hover {
+  background: #171b2e;
+  color: #ffffff;
+}
+
+.upload-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  border: none;
+
+  color: #ffffff;
+
+  background:
+    linear-gradient(
+      135deg,
+      #665dff,
+      #4d8dff
+    );
+
+  box-shadow:
+    0 10px 25px
+    rgba(92, 82, 255, 0.2);
+}
+
+.upload-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 14px 30px
+    rgba(92, 82, 255, 0.3);
+}
+
+.cancel-button:disabled,
+.upload-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   SPINNER
+========================================= */
+
+.spinner {
+  width: 15px;
+  height: 15px;
+
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #ffffff;
+
+  border-radius: 50%;
+
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 850px) {
+
+  .upload-card {
+    grid-template-columns: 1fr;
+  }
+
+  .upload-left,
+  .upload-right {
+    width: 100%;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .notes-upload-page {
+    padding: 22px 15px 40px;
+  }
+
+  .header-content {
+    align-items: flex-start;
+  }
+
+  .header-icon {
+    width: 48px;
+    height: 48px;
+
+    font-size: 22px;
+  }
+
+  .header-content h1 {
+    font-size: 25px;
+  }
+
+  .header-content p {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .upload-card {
+    padding: 20px;
+
+    border-radius: 20px;
+  }
+
+  .drop-zone,
+  .selected-file {
+    min-height: 240px;
+  }
+
+  .upload-actions {
+    flex-direction: column-reverse;
+  }
+
+  .cancel-button,
+  .upload-submit {
+    width: 100%;
+  }
+
+}
+
+@media (max-width: 420px) {
+
+  .header-content {
+    gap: 12px;
+  }
+
+  .header-content h1 {
+    font-size: 21px;
+  }
+
+  .section-heading h2 {
+    font-size: 17px;
+  }
+
+  .drop-zone {
+    padding: 20px;
+  }
+
+}

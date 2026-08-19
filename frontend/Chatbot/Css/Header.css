@@ -1,0 +1,92 @@
+.header{
+
+    height:70px;
+
+  
+
+    border-bottom:1px solid #ececec;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:0 24px;
+        background-color: rgba(136, 126, 15, 0.292);
+
+}
+
+.header-left{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+}
+
+.menu-toggle{
+
+    width:42px;
+
+    height:42px;
+
+    border:none;
+
+    background:transparent;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:22px;
+
+    transition:0.55s;
+
+}
+
+.menu-toggle:hover{
+
+    background:#e3e3d3ab;
+
+}
+
+.logo{
+
+    font-size:24px;
+ color: black;
+    font-weight:700;
+
+}
+
+.new-chat-header{
+
+    border:none;
+
+    background:#6C63FF;
+
+    color:white;
+
+    padding:11px 18px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.new-chat-header:hover{
+
+    background:#5a52d8;
+
+}

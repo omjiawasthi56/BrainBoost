@@ -1,0 +1,215 @@
+/* ==========================
+   QUIZ CHOICE PAGE
+========================== */
+
+.quiz-choice-page{
+
+    min-height:100vh;
+ width: 100vw;
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+   background: linear-gradient(135deg, #071430 0%, #3c4d68 50%, #272d3c 100%);
+  color: white;
+
+    padding:40px 20px;
+
+}
+
+/* ==========================
+   CONTAINER
+========================== */
+
+.choice-container{
+
+    width:100%;
+
+    max-width:1100px;
+
+    text-align:center;
+
+}
+
+.choice-container h1{
+
+    font-size:42px;
+
+    color:#090e16;
+
+    margin-bottom:12px;
+
+}
+
+.choice-container>p{
+
+    font-size:18px;
+
+    color:#0d131b;
+
+    margin-bottom:50px;
+
+}
+
+/* ==========================
+   GRID
+========================== */
+
+.choice-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:35px;
+
+}
+
+/* ==========================
+   CARD
+========================== */
+
+.choice-card{
+
+    background:rgba(165, 168, 98, 0.219);
+
+    border-radius:24px;
+
+    padding:40px 30px;
+
+     color: black;
+    border:1px solid #e5e7eb;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.05);
+
+}
+
+.choice-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 18px 40px rgba(79,70,229,.18);
+
+    border-color:#4f46e5;
+
+}
+
+/* ==========================
+   ICON
+========================== */
+
+.choice-icon{
+
+    width:90px;
+
+    height:90px;
+
+    margin:0 auto 25px;
+
+    border-radius:50%;
+
+    background:#eef2ff;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:42px;
+
+}
+
+/* ==========================
+   TITLE
+========================== */
+
+.choice-card h2{
+
+    font-size:28px;
+
+    color:#1e293b;
+
+    margin-bottom:15px;
+
+}
+
+/* ==========================
+   DESCRIPTION
+========================== */
+
+.choice-card p{
+
+    color:#000000;
+
+    line-height:1.7;
+
+    margin-bottom:30px;
+
+    min-height:60px;
+
+}
+
+/* ==========================
+   BUTTON
+========================== */
+
+.choice-card button{
+
+    border:none;
+
+    background:#4f46e5;
+
+    color:white;
+
+    padding:14px 28px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    transition:.25s;
+
+}
+
+.choice-card:hover button{
+
+    background:#4338ca;
+
+}
+
+/* ==========================
+   MOBILE
+========================== */
+
+@media(max-width:768px){
+
+    .choice-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .choice-container h1{
+
+        font-size:34px;
+
+    }
+
+    .choice-card{
+
+        padding:30px 22px;
+
+    }
+
+}

@@ -1,0 +1,710 @@
+.weakness-page {
+      width: 100vw;
+    min-height: 100vh;
+
+    padding: 40px;
+
+   background:
+    radial-gradient(
+      circle at 85% 10%,
+      rgba(221, 221, 231, 0.961),
+      transparent 28%
+    ),
+    radial-gradient(
+      
+      rgb(245, 241, 255),
+      transparent 30%
+    ),
+    #f9fafc;
+
+    color: #d7deed;
+
+}
+
+
+/* ============================= */
+/* HEADER */
+/* ============================= */
+
+.weakness-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 30px;
+
+    margin-bottom: 35px;
+
+}
+
+
+.section-label {
+
+    display: inline-block;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+
+    color: #5b6ee1;
+
+    margin-bottom: 8px;
+
+}
+
+
+.weakness-header h1 {
+
+    margin: 0;
+
+    font-size: 36px;
+
+    font-weight: 800;
+
+}
+
+
+.weakness-header p {
+
+    margin-top: 10px;
+
+    max-width: 650px;
+
+    color: #6b7280;
+
+    line-height: 1.6;
+
+}
+
+
+/* ============================= */
+/* BUTTON */
+/* ============================= */
+
+.analyze-btn,
+.empty-analyze-btn {
+
+    border: none;
+
+    border-radius: 12px;
+
+    padding: 14px 22px;
+
+    background: #5b5ce2;
+
+    color: white;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.25s;
+
+    white-space: nowrap;
+
+}
+
+
+.analyze-btn:hover,
+.empty-analyze-btn:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 10px 25px
+        rgba(91, 92, 226, 0.25);
+
+}
+
+
+.analyze-btn:disabled,
+.empty-analyze-btn:disabled {
+
+    opacity: 0.6;
+
+    cursor: not-allowed;
+
+}
+
+
+/* ============================= */
+/* SUMMARY */
+/* ============================= */
+
+.weakness-summary {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 18px;
+
+    margin-bottom: 30px;
+
+}
+
+
+.summary-card {
+
+   background:
+    radial-gradient(
+      circle at 15% 10%,
+      rgba(99, 102, 241, 0.12),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 85% 20%,
+      rgba(139, 92, 246, 0.1),
+      transparent 30%
+    ),
+    #070914;
+
+    border: 1px solid #e5e9f2;
+
+    border-radius: 16px;
+
+    padding: 22px;
+
+    box-shadow:
+        0 5px 20px
+        rgba(30, 50, 90, 0.05);
+
+}
+
+
+.summary-card span {
+
+    display: block;
+
+    color: #737b8c;
+
+    font-size: 13px;
+
+    margin-bottom: 8px;
+
+}
+
+
+.summary-card strong {
+
+    font-size: 30px;
+
+}
+
+
+.summary-card.high strong {
+
+    color: #ef4444;
+
+}
+
+
+.summary-card.medium strong {
+
+    color: #f59e0b;
+
+}
+
+
+.summary-card.low strong {
+
+    color: #10b981;
+
+}
+
+
+/* ============================= */
+/* WEAKNESS LIST */
+/* ============================= */
+
+.weakness-list {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 22px;
+
+}
+
+
+/* ============================= */
+/* CARD */
+/* ============================= */
+
+.weakness-card {
+
+    background: white;
+
+    border: 1px solid #e5e9f2;
+
+    border-radius: 20px;
+
+    padding: 25px;
+
+    box-shadow:
+        0 8px 30px
+        rgba(30, 50, 90, 0.06);
+
+    transition: 0.25s;
+
+}
+
+
+.weakness-card:hover {
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 14px 35px
+        rgba(30, 50, 90, 0.1);
+
+}
+
+
+.weakness-card-top {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-start;
+
+    margin-bottom: 22px;
+
+}
+
+
+.topic-number {
+
+    display: block;
+
+    font-size: 12px;
+
+    color: #8a94a6;
+
+    margin-bottom: 5px;
+
+}
+
+
+.weakness-card h2 {
+
+    margin: 0;
+
+    font-size: 22px;
+
+}
+
+
+/* ============================= */
+/* LEVEL */
+/* ============================= */
+
+.level-badge {
+
+    padding: 7px 12px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+}
+
+
+.weakness-high {
+
+    color: #dc2626;
+
+    background: #fee2e2;
+
+}
+
+
+.weakness-medium {
+
+    color: #d97706;
+
+    background: #fef3c7;
+
+}
+
+
+.weakness-low {
+
+    color: #059669;
+
+    background: #d1fae5;
+
+}
+
+
+/* ============================= */
+/* SCORE */
+/* ============================= */
+
+.weakness-score-section {
+
+    margin-bottom: 22px;
+
+}
+
+
+.score-info {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 9px;
+
+}
+
+
+.score-info span {
+
+    color: #6b7280;
+
+    font-size: 13px;
+
+}
+
+
+.score-info strong {
+
+    font-size: 18px;
+
+}
+
+
+.score-info small {
+
+    font-size: 12px;
+
+    color: #8a94a6;
+
+}
+
+
+.score-bar {
+
+    height: 8px;
+
+    border-radius: 20px;
+
+    background: #edf0f5;
+
+    overflow: hidden;
+
+}
+
+
+.score-fill {
+
+    height: 100%;
+
+    border-radius: inherit;
+
+    transition: width 0.7s ease;
+
+}
+
+
+.score-fill.weakness-high {
+
+    background: #ef4444;
+
+}
+
+
+.score-fill.weakness-medium {
+
+    background: #f59e0b;
+
+}
+
+
+.score-fill.weakness-low {
+
+    background: #10b981;
+
+}
+
+
+/* ============================= */
+/* CONTENT */
+/* ============================= */
+
+.weakness-section,
+.recommendation-section {
+
+    margin-top: 18px;
+
+}
+
+
+.weakness-section h3,
+.recommendation-section h3 {
+
+    margin: 0 0 7px;
+
+    font-size: 14px;
+
+}
+
+
+.weakness-section p,
+.recommendation-section p {
+
+    margin: 0;
+
+    color: #687184;
+
+    font-size: 14px;
+
+    line-height: 1.65;
+
+}
+
+
+.recommendation-section {
+
+    background: #f6f7ff;
+
+    border-radius: 12px;
+
+    padding: 15px;
+
+}
+
+
+.recommendation-section h3 {
+
+    color: #5657d8;
+
+}
+
+
+/* ============================= */
+/* PRACTICE BUTTON */
+/* ============================= */
+
+.practice-btn {
+
+    width: 100%;
+
+    margin-top: 20px;
+
+    padding: 12px;
+
+    border: 1px solid #dfe3ff;
+
+    background: white;
+
+    color: #5657d8;
+
+    border-radius: 10px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+}
+
+
+.practice-btn:hover {
+
+    background: #f3f4ff;
+
+}
+
+
+/* ============================= */
+/* EMPTY */
+/* ============================= */
+
+.weakness-empty {
+
+    max-width: 650px;
+
+    margin: 80px auto;
+
+    text-align: center;
+
+    background: white;
+
+    border: 1px solid #e5e9f2;
+
+    border-radius: 22px;
+
+    padding: 50px 35px;
+
+    box-shadow:
+        0 10px 35px
+        rgba(30, 50, 90, 0.06);
+
+}
+
+
+.empty-icon {
+
+    font-size: 55px;
+
+    margin-bottom: 15px;
+
+}
+
+
+.weakness-empty h2 {
+
+    margin-bottom: 10px;
+
+}
+
+
+.weakness-empty p {
+
+    color: #6b7280;
+
+    line-height: 1.7;
+
+    margin-bottom: 25px;
+
+}
+
+
+/* ============================= */
+/* LOADING */
+/* ============================= */
+
+.weakness-loading {
+
+    min-height: 70vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+
+.loader {
+
+    width: 45px;
+
+    height: 45px;
+
+    border: 4px solid #e5e7eb;
+
+    border-top-color: #5b5ce2;
+
+    border-radius: 50%;
+
+    animation:
+        weakness-spin
+        0.8s linear infinite;
+
+    margin-bottom: 20px;
+
+}
+
+
+@keyframes weakness-spin {
+
+    to {
+
+        transform: rotate(360deg);
+
+    }
+
+}
+
+
+/* ============================= */
+/* RESPONSIVE */
+/* ============================= */
+
+@media (max-width: 900px) {
+
+    .weakness-page {
+
+        padding: 25px;
+
+    }
+
+
+    .weakness-header {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+    }
+
+
+    .weakness-summary {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+
+    .weakness-list {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+
+@media (max-width: 550px) {
+
+    .weakness-page {
+
+        padding: 18px;
+
+    }
+
+
+    .weakness-header h1 {
+
+        font-size: 28px;
+
+    }
+
+
+    .weakness-summary {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .analyze-btn {
+
+        width: 100%;
+
+    }
+
+}

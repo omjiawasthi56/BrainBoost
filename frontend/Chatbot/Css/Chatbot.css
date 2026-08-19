@@ -1,0 +1,55 @@
+.chatbot-layout{
+
+    display:flex;
+
+    width:100vw;
+
+    height:100vh;
+
+    overflow:hidden;
+
+    background-color:#cf3a3a;
+
+}
+
+/* Right Side */
+
+.chatbot{
+
+    flex:1;
+
+    display:flex;
+
+    flex-direction:column;
+
+    background:#f7f7f8;
+
+       transition:.35s;
+
+}
+
+.chatbot.expand{
+
+    width:calc(100% - 70px);
+
+}
+.chatbot.full{
+
+    width:100%;
+
+}
+
+/* Body */
+
+.chat-body{
+
+   flex:1;
+
+    display:flex;
+
+    flex-direction:column;
+
+    overflow:hidden;
+
+    position:relative;  
+}

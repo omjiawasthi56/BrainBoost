@@ -1,0 +1,289 @@
+.noteViewerPage {
+  min-height: 100vh;
+  width: 100vw;
+  background: #070812;
+
+  color: white;
+
+  display: flex;
+
+  flex-direction: column;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.noteViewerHeader {
+  height: 78px;
+
+  background: #0f1221;
+
+  border-bottom: 1px solid #252a45;
+
+  display: flex;
+
+  align-items: center;
+
+  padding: 0 25px;
+
+  gap: 20px;
+
+  z-index: 10;
+}
+
+.backNoteBtn {
+  border: none;
+
+  background: #191d31;
+
+  color: #aeb4d0;
+
+  border: 1px solid #292e4b;
+
+  border-radius: 10px;
+
+  height: 40px;
+
+  padding: 0 13px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  cursor: pointer;
+}
+
+.backNoteBtn:hover {
+  color: white;
+
+  background: #202640;
+}
+
+/* =========================================
+   TITLE
+========================================= */
+
+.viewerTitle {
+  flex: 1;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  min-width: 0;
+}
+
+.viewerFileIcon {
+  width: 40px;
+  height: 40px;
+
+  flex-shrink: 0;
+
+  border-radius: 10px;
+
+  background: rgba(
+    109,
+    97,
+    255,
+    0.12
+  );
+
+  color: #8277ff;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  font-size: 20px;
+}
+
+.viewerTitle h1 {
+  font-size: 15px;
+
+  margin: 0;
+
+  white-space: nowrap;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+}
+
+.viewerTitle p {
+  margin: 4px 0 0;
+
+  color: #707792;
+
+  font-size: 11px;
+
+  white-space: nowrap;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+}
+
+/* =========================================
+   ACTIONS
+========================================= */
+
+.viewerActions {
+  display: flex;
+
+  gap: 8px;
+}
+
+.viewerActions a {
+  height: 39px;
+
+  padding: 0 13px;
+
+  border-radius: 9px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  text-decoration: none;
+
+  font-size: 13px;
+
+  font-weight: 600;
+}
+
+.viewerOpenBtn {
+  background: #191d31;
+
+  border: 1px solid #292e4b;
+
+  color: #aeb4d0;
+}
+
+.viewerDownloadBtn {
+  background: #6d61ff;
+
+  color: white;
+}
+
+/* =========================================
+   PDF
+========================================= */
+
+.pdfViewerContainer {
+  flex: 1;
+
+  padding: 18px;
+
+  display: flex;
+
+  justify-content: center;
+
+  background: #070812;
+}
+
+.pdfViewer {
+  width: 100%;
+
+  max-width: 1200px;
+
+  height: calc(100vh - 114px);
+
+  border: 1px solid #292e4b;
+
+  border-radius: 12px;
+
+  background: white;
+}
+
+/* =========================================
+   LOADING
+========================================= */
+
+.noteViewerLoading {
+  min-height: 100vh;
+
+  background: #070812;
+
+  color: #858ca8;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  flex-direction: column;
+
+  gap: 15px;
+}
+
+.viewerSpinner {
+  width: 38px;
+  height: 38px;
+
+  border: 3px solid #282d48;
+
+  border-top-color: #756aff;
+
+  border-radius: 50%;
+
+  animation: viewerSpin 0.8s linear infinite;
+}
+
+@keyframes viewerSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 700px) {
+  .noteViewerHeader {
+    height: auto;
+
+    min-height: 70px;
+
+    padding: 12px;
+
+    flex-wrap: wrap;
+  }
+
+  .backNoteBtn span {
+    display: none;
+  }
+
+  .viewerTitle {
+    min-width: 150px;
+  }
+
+  .viewerActions {
+    width: 100%;
+  }
+
+  .viewerActions a {
+    flex: 1;
+
+    justify-content: center;
+  }
+
+  .pdfViewerContainer {
+    padding: 8px;
+  }
+
+  .pdfViewer {
+    height: calc(100vh - 140px);
+
+    border-radius: 8px;
+  }
+}
