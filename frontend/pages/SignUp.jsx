@@ -32,7 +32,7 @@ const navigation = useNavigate();
 
     try {
       const res = await axios.post(
-        "http://localhost:5000/Signup",
+        " https://brainboost-backend-xh86.onrender.com/Signup",
         formData
       );
    if(!res.data.isExist){

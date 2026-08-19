@@ -9,7 +9,7 @@ import {
 } from "react-icons/fi";        
 
 import "../Notes/NoteViewer.css";
-const API_URL = "http://localhost:5000";
+const API_URL = " https://brainboost-backend-xh86.onrender.com";
 
 export default function NoteViewer() {
   const { id } = useParams();
@@ -75,7 +75,7 @@ export default function NoteViewer() {
    *
    * so PDF URL becomes:
    *
-   * http://localhost:5000/uploads/fileName
+   *  https://brainboost-backend-xh86.onrender.com/uploads/fileName
    */
 
   const pdfUrl =

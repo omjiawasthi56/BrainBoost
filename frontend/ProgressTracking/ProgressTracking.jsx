@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./ProgressTracking.css";
 
-const API = "http://localhost:5000";
+const API = " https://brainboost-backend-xh86.onrender.com";
 
 export default function ProgressTracking() {
   const navigate = useNavigate();

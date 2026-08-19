@@ -17,7 +17,7 @@ import {
 
 import "./myNotes.css"
 
-const API_URL = "http://localhost:5000";
+const API_URL = " https://brainboost-backend-xh86.onrender.com";
 
 export default function MyNotes() {
   // const navigate = useNavigate();

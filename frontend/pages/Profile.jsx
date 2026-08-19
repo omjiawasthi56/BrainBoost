@@ -43,7 +43,7 @@ export default function Profile({
 
             try {
                 const response = await axios.get(
-                    "http://localhost:5000/api/coach/dashboard",
+                    " https://brainboost-backend-xh86.onrender.com/api/coach/dashboard",
                     {
                         headers: {
                             Authorization: `Bearer ${token}`

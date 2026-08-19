@@ -174,7 +174,7 @@ const scoreOutOf10 =
             // ======================================
 
             const response = await axios.post(
-    "http://localhost:5000/api/coach/performance",
+    " https://brainboost-backend-xh86.onrender.com/api/coach/performance",
     {
         type: "quiz",
         topic: quiz.title,

@@ -46,7 +46,7 @@ const handleChange = (e) => {
 
         const token =localStorage.getItem("token");
         const res = await axios.put(
-            "http://localhost:5000/update-profile",
+            " https://brainboost-backend-xh86.onrender.com/update-profile",
            formData,
          {
           headers: {

@@ -62,7 +62,7 @@ if (mode === "notes") {
 
         const res = await axios.post(
 
-            "http://localhost:5000/generate-quiz",
+            " https://brainboost-backend-xh86.onrender.com/generate-quiz",
 
             {
                    mode,

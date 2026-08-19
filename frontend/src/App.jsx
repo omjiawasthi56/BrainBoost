@@ -79,7 +79,7 @@ function App() {
             localStorage.getItem("token");
       
           const res = await axios.get(
-            "http://localhost:5000/notes/count",
+            " https://brainboost-backend-xh86.onrender.com/notes/count",
             {
               headers: {
                 Authorization: `Bearer ${token}`

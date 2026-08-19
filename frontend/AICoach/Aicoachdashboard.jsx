@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../AICoach/Aicoachdashboard.css";
 
-const API = "http://localhost:5000";
+const API = " https://brainboost-backend-xh86.onrender.com";
 
 const AICoachDashboard = () => {
   const navigate = useNavigate();

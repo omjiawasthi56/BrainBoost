@@ -21,7 +21,7 @@ export default function WeaknessDetection() {
             setLoading(true);
 
             const res = await axios.get(
-                "http://localhost:5000/api/coach/weakness",
+                " https://brainboost-backend-xh86.onrender.com/api/coach/weakness",
                 {
                     headers: {
                         Authorization: `Bearer ${token}`
@@ -73,7 +73,7 @@ export default function WeaknessDetection() {
 
             const res = await axios.post(
 
-                "http://localhost:5000/api/coach/weakness/analyze",
+                " https://brainboost-backend-xh86.onrender.com/api/coach/weakness/analyze",
 
                 {},
 

@@ -34,7 +34,7 @@ export default function StudyPlan() {
       const token = localStorage.getItem("token");
 
       const response = await axios.post(
-        "http://localhost:5000/api/coach/study-plan",
+        " https://brainboost-backend-xh86.onrender.com/api/coach/study-plan",
         {
           goal,
           subjects,

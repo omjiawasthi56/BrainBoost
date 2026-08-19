@@ -171,7 +171,7 @@ export default function NotesUpload({ setCountNotes }) {
       formData.append("pdf", file);
 
       const response = await axios.post(
-        "http://localhost:5000/notes/upload",
+        " https://brainboost-backend-xh86.onrender.com/notes/upload",
         formData,
         {
           headers: {

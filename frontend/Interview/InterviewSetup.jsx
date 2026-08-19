@@ -41,7 +41,7 @@ if(!token){
 
             const res = await axios.post(
 
-                "http://localhost:5000/generate-interview",
+                " https://brainboost-backend-xh86.onrender.com/generate-interview",
 
                 {
 
