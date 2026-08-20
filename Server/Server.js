@@ -156,6 +156,38 @@ app.use(
     authRoutes
 );
 
+app.get("/test-ai", async (req, res) => {
+    try {
+        const ai = require("./AI/groq");
+
+        const completion = await ai.chat.completions.create({
+            model: "llama-3.3-70b-versatile",
+            messages: [
+                {
+                    role: "user",
+                    content: "Say hello in one short sentence."
+                }
+            ],
+            max_tokens: 50
+        });
+
+        res.json({
+            success: true,
+            reply: completion.choices[0].message.content
+        });
+
+    } catch (error) {
+        console.error("TEST AI ERROR:", error);
+
+        res.status(500).json({
+            success: false,
+            error: error.message,
+            code: error.code,
+            type: error.type
+        });
+    }
+});
+
 app.use(
     "/",
     chatRoutes
