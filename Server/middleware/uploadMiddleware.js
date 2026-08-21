@@ -1,35 +1,31 @@
 const multer = require("multer");
-const path = require("path");
+const { CloudinaryStorage } = require("multer-storage-cloudinary");
+const cloudinary = require("../config/cloudinary");
 
-const noteStorage = multer.diskStorage({
+const storage = new CloudinaryStorage({
+  cloudinary,
 
-    destination: (req, file, cb) => {
-        cb(null, "uploads/");
-    },
-
-    filename: (req, file, cb) => {
-        cb(
-            null,
-            Date.now() + path.extname(file.originalname)
-        );
-    }
-
+  params: {
+    folder: "brainboost/notes",
+    resource_type: "raw",
+    allowed_formats: ["pdf"],
+  },
 });
 
 const uploadNote = multer({
+  storage,
 
-    storage: noteStorage,
+  limits: {
+    fileSize: 10 * 1024 * 1024, // 10 MB
+  },
 
-    fileFilter: (req, file, cb) => {
-
-        if (file.mimetype === "application/pdf") {
-            cb(null, true);
-        } else {
-            cb(new Error("Only PDF files allowed"));
-        }
-
+  fileFilter: (req, file, cb) => {
+    if (file.mimetype === "application/pdf") {
+      cb(null, true);
+    } else {
+      cb(new Error("Only PDF files are allowed."));
     }
-
+  },
 });
 
 module.exports = uploadNote;

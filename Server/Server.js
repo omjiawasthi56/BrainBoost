@@ -12,7 +12,7 @@
 const express = require("express");
 const cors = require("cors");
 // const mongoose = require("mongoose");
-const path = require("path");
+
 
 const dns = require("dns");
 
@@ -59,12 +59,7 @@ app.use(express.urlencoded({ extended: true }));
 // Example:
 // http://localhost:5000/uploads/filename.pdf
 
-app.use(
-    "/uploads",
-    express.static(
-        path.join(__dirname, "uploads")
-    )
-);
+
 
 
 // ======================================================
