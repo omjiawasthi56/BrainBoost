@@ -60,7 +60,20 @@ app.use(express.urlencoded({ extended: true }));
 // http://localhost:5000/uploads/filename.pdf
 
 
-
+app.get("/test-cloudinary", (req, res) => {
+    res.json({
+        success: true,
+        cloudName: process.env.CLOUDINARY_CLOUD_NAME
+            ? "Loaded"
+            : "Missing",
+        apiKey: process.env.CLOUDINARY_API_KEY
+            ? "Loaded"
+            : "Missing",
+        apiSecret: process.env.CLOUDINARY_API_SECRET
+            ? "Loaded"
+            : "Missing"
+    });
+});
 
 // ======================================================
 // DATABASE CONNECTION
