@@ -16,7 +16,7 @@ const uploadNote = multer({
   storage,
 
   limits: {
-    fileSize: 10 * 1024 * 1024, // 10 MB
+    fileSize: 10 * 1024 * 1024,
   },
 
   fileFilter: (req, file, cb) => {

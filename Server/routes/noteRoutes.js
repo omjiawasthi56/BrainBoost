@@ -354,6 +354,68 @@ router.put(
   }
 );
 
+ router.get(
+  "/notes/view/:id",
+  verifyToken,
+  async (req, res) => {
+    try {
+      const note = await Note.findOne({
+        _id: req.params.id,
+        userId: req.user.id,
+      });
+
+      if (!note) {
+        return res.status(404).json({
+          success: false,
+          message: "Note not found",
+        });
+      }
+
+      if (!note.fileUrl) {
+        return res.status(404).json({
+          success: false,
+          message: "PDF URL not found",
+        });
+      }
+
+      const response = await fetch(note.fileUrl);
+
+      if (!response.ok) {
+        return res.status(500).json({
+          success: false,
+          message: "Unable to fetch PDF from Cloudinary",
+        });
+      }
+
+      res.setHeader(
+        "Content-Type",
+        "application/pdf"
+      );
+
+      res.setHeader(
+        "Content-Disposition",
+        `inline; filename="${note.originalName || "note.pdf"}"`
+      );
+
+      const arrayBuffer = await response.arrayBuffer();
+
+      res.send(Buffer.from(arrayBuffer));
+
+    } catch (error) {
+      console.error(
+        "PDF View Error:",
+        error
+      );
+
+      res.status(500).json({
+        success: false,
+        message: "Unable to open PDF",
+      });
+    }
+  }
+);
+
+
 
 // =====================================================
 // DELETE NOTE
@@ -400,6 +462,8 @@ router.delete(
         }
       }
 
+
+     
       // Delete MongoDB document
       await Note.deleteOne({
         _id: note._id,

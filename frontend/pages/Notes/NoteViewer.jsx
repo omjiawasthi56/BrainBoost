@@ -1,15 +1,18 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { useNavigate, useParams } from "react-router-dom";
+
 import {
   FiArrowLeft,
   FiDownload,
   FiFileText,
   FiExternalLink,
-} from "react-icons/fi";        
+  FiAlertCircle,
+} from "react-icons/fi";
 
 import "../Notes/NoteViewer.css";
-const API_URL = " https://brainboost-backend-xh86.onrender.com";
+
+const API_URL = "https://brainboost-backend-xh86.onrender.com";
 
 export default function NoteViewer() {
   const { id } = useParams();
@@ -17,6 +20,7 @@ export default function NoteViewer() {
 
   const [note, setNote] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     fetchNote();
@@ -24,6 +28,9 @@ export default function NoteViewer() {
 
   const fetchNote = async () => {
     try {
+      setLoading(true);
+      setError("");
+
       const token = localStorage.getItem("token");
 
       if (!token) {
@@ -42,18 +49,26 @@ export default function NoteViewer() {
 
       if (response.data.success) {
         setNote(response.data.note);
+      } else {
+        throw new Error(
+          response.data.message || "Unable to load note"
+        );
       }
     } catch (error) {
-      console.error(
-        "Note Viewer Error:",
-        error
-      );
+      console.error("Note Viewer Error:", error);
 
-      navigate("/MyNotes");
+      setError(
+        error.response?.data?.message ||
+          "Unable to open this note."
+      );
     } finally {
       setLoading(false);
     }
   };
+
+  // ============================
+  // LOADING
+  // ============================
 
   if (loading) {
     return (
@@ -64,42 +79,50 @@ export default function NoteViewer() {
     );
   }
 
-  if (!note) {
-    return null;
+  // ============================
+  // ERROR
+  // ============================
+
+  if (error || !note) {
+    return (
+      <div className="noteViewerError">
+        <FiAlertCircle />
+
+        <h2>Unable to open note</h2>
+
+        <p>
+          {error || "Note not found."}
+        </p>
+
+        <button
+          onClick={() => navigate("/MyNotes")}
+        >
+          <FiArrowLeft />
+          Back to My Notes
+        </button>
+      </div>
+    );
   }
 
-  /*
-   * Your server already exposes:
-   *
-   * /uploads
-   *
-   * so PDF URL becomes:
-   *
-   *  https://brainboost-backend-xh86.onrender.com/uploads/fileName
-   */
+  // ==========================================
+  // CLOUDINARY URL
+  // ==========================================
 
-  const pdfUrl =
-    `${API_URL}/uploads/${encodeURIComponent(
-      note.fileName
-    )}`;
-
-  const downloadUrl =
-    `${API_URL}/notes/download/${encodeURIComponent(
-      note.originalName
-    )}`;
+const pdfUrl = `${API_URL}/notes/view/${note._id}`;
+  
+  console.log(pdfUrl)
+  
 
   return (
     <div className="noteViewerPage">
 
-      {/* HEADER */}
+      {/* ================= HEADER ================= */}
 
       <header className="noteViewerHeader">
 
         <button
           className="backNoteBtn"
-          onClick={() =>
-            navigate("/MyNotes")
-          }
+          onClick={() => navigate("/MyNotes")}
         >
           <FiArrowLeft />
           <span>My Notes</span>
@@ -112,12 +135,11 @@ export default function NoteViewer() {
           </div>
 
           <div>
-            <h1>
-              {note.title}
-            </h1>
+            <h1>{note.title}</h1>
 
             <p>
               {note.subject}
+
               {note.originalName
                 ? ` • ${note.originalName}`
                 : ""}
@@ -128,19 +150,23 @@ export default function NoteViewer() {
 
         <div className="viewerActions">
 
+          {/* OPEN ORIGINAL */}
           <a
             href={pdfUrl}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="viewerOpenBtn"
           >
             <FiExternalLink />
             Open
           </a>
 
+          {/* DOWNLOAD */}
           <a
-            href={downloadUrl}
+            href={pdfUrl}
             className="viewerDownloadBtn"
+            target="_blank"
+            rel="noopener noreferrer"
           >
             <FiDownload />
             Download
@@ -150,17 +176,29 @@ export default function NoteViewer() {
 
       </header>
 
-      {/* PDF */}
 
-      <main className="pdfViewerContainer">
+      {/* ================= PDF ================= */}
 
-        <iframe
-          src={pdfUrl}
-          title={note.title}
-          className="pdfViewer"
-        />
+   <main className="pdfViewerContainer">
+  {pdfUrl ? (
+    <iframe
+      src={pdfUrl}
+      title={note.title}
+      className="pdfViewer"
+      frameBorder="0"
+    />
+  ) : (
+    <div className="pdfError">
+      <FiFileText />
 
-      </main>
+      <h2>PDF unavailable</h2>
+
+      <p>
+        This note does not have a valid file URL.
+      </p>
+    </div>
+  )}
+</main>
 
     </div>
   );
