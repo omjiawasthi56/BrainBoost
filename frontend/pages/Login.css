@@ -1,180 +1,395 @@
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial, Helvetica, sans-serif;
+/* ================================
+   LOGIN PAGE
+================================ */
+
+#MainBody {
+  min-height: 100vh;
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+
+background:
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(99, 102, 241, 0.15),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 90% 90%,
+      rgba(124, 58, 237, 0.14),
+      transparent 30%
+    ),
+    linear-gradient(
+      135deg,
+      #112335,
+      #1d212f
+    );
+
+  font-family: "Inter", "Segoe UI", sans-serif;
+  box-sizing: border-box;
 }
 
 
-#MainBody{
+/* ================================
+   MAIN CARD
+================================ */
 
- background-color: #171c26;
-width: 100vw;
-height: 100vh;
-display: flex;
-justify-content: center;
-justify-items: center;
+.Logincontainer {
+  width: 100%;
+  max-width: 430px;
+  padding: 42px 40px 30px;
+
+  background-color: rgba(55, 57, 58, 0.982);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 24px;
+
+  box-shadow:
+    0 25px 60px rgba(15, 23, 42, 0.10),
+    0 5px 15px rgba(15, 23, 42, 0.05);
+
+  backdrop-filter: blur(14px);
+
+  animation: loginCardIn 0.5s ease;
 }
 
-.Logincontainer{
-    background-color: black;
-    width:100%;
-    max-width:450px;
+
+@keyframes loginCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ================================
+   LOGO
+================================ */
+
+.Logincontainer .logo {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.Logincontainer .logo h1 {
+  margin: 0;
+
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+
+  background: linear-gradient(
+    135deg,
+    #4f46e5,
+    #7c3aed
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+
+/* ================================
+   FORM
+================================ */
+
+.login-form {
+  width: 100%;
+}
+
+
+/* ================================
+   INPUT BOX
+================================ */
+
+.login-form .input-box {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.login-form .input-box input {
+  width: 100%;
+  height: 52px;
+
+  padding: 0 16px;
+
+  box-sizing: border-box;
+
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+
+  outline: none;
+
+  background: #f8fafc;
+
+  color: #0f172a;
+
+  font-size: 15px;
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+
+.login-form .input-box input::placeholder {
+  color: #404143;
+}
+
+
+.login-form .input-box input:hover {
+  /* background: #ffffff; */
+  border-color: #cbd5e1;
+}
+
+
+.login-form .input-box input:focus {
+  /* background: #ffffff; */
+  border-radius: 12px;
+
+}
+
+
+/* ================================
+   WARNING
+================================ */
+
+.Warning {
+  min-height: 22px;
+  margin-top: 7px;
+}
+
+.Warning p {
+  margin: 0;
+
+  color: #dc2626;
+
+  font-size: 13px;
+  font-weight: 500;
+}
+
+
+/* ================================
+   TERMS
+================================ */
+
+.login-form .terms {
+  margin: 14px 0;
+
+  color: #d4d6d9;
+
+  font-size: 12px;
+  line-height: 1.6;
+
+  text-align: center;
+}
+
+
+.login-form .terms a {
+  margin-left: 4px;
+
+  color: #4690e5;
+
+  text-decoration: none;
+  font-weight: 600;
+}
+
+
+.login-form .terms a:hover {
+  text-decoration: underline;
+}
+
+
+/* ================================
+   LINKS
+================================ */
+
+.login-form .links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin: 20px 0;
+}
+
+
+.login-form .links a {
+  color: #4e8fd1;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  text-decoration: none;
+
+  transition: color 0.2s ease;
+}
+
+
+.login-form .links a:hover {
+  color: #c7c5da;
+  text-decoration: underline;
+}
+
+
+/* ================================
+   LOGIN BUTTON
+================================ */
+
+.login-form > button {
+  width: 100%;
+  height: 52px;
+
+  border: none;
+  border-radius: 12px;
+
+  background: linear-gradient(
+    135deg,
+    #4f46e5,
+    #7c3aed
+  );
+
+  color: white;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 8px 20px rgba(79, 70, 229, 0.25);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+.login-form > button:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 12px 28px rgba(79, 70, 229, 0.32);
+}
+
+
+.login-form > button:active {
+  transform: translateY(0);
+}
+
+
+/* ================================
+   SOCIAL LOGIN
+================================ */
+
+.social-login {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 10px;
+
+  margin-top: 25px;
+}
+
+
+.social-login a {
+  color: #abaeb1d1;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  text-decoration: none;
+
+  transition: color 0.2s ease;
+}
+
+
+.social-login a:hover {
+  color: #4f46e5;
+}
+
+
+.social-login span {
+  color: #cbd5e1;
+}
+
+
+/* ================================
+   FOOTER
+================================ */
+
+.Logfooter {
+  margin-top: 30px;
+  padding-top: 20px;
+
+  border-top: 1px solid #e2e8f0;
+
+  text-align: center;
+
+  color: #94a3b8;
+
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 600px) {
+
+  #MainBody {
+    padding: 20px 14px;
+  }
+
+  .Logincontainer {
+    padding: 32px 24px 25px;
     border-radius: 20px;
-    padding:20px;
-   
-   
+  }
+
+  .Logincontainer .logo h1 {
+    font-size: 30px;
+  }
+
+  .social-login {
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .social-login span {
+    display: none;
+  }
+
+  .login-form .links {
+    font-size: 13px;
+  }
 }
 
-.logo{
-    text-align:center;
-    margin-bottom:40px;
-}
 
-.logo h1{
-    color:#bd9b9b;
-    font-size:48px;
-    font-weight:700;
-}
+@media (max-width: 380px) {
 
-.login-form{
-    width:100%;
-}
+  .Logincontainer {
+    padding: 28px 18px 22px;
+  }
 
-.input-box{
-    margin-bottom:30%;
-    position:relative;
-}
+  .Logincontainer .logo h1 {
+    font-size: 27px;
+  }
 
-.input-box input{
-    width:100%;
-    height:60px;
-    background:#12151d;
-    border:1px solid #2a2f3a;
-    border-radius:35px;
-    outline:none;
-    color:white;
-    padding:0 22px;
-    font-size:17px;
-}
+  .login-form .input-box input {
+    height: 49px;
+  }
 
-.input-box input::placeholder{
-    color:#9aa0ad;
-}
-.Warning{
-    padding-top: 2.5%;
-    text-align: left;
-    color: rgb(196, 62, 62);
- margin-left: 5%;
- 
-    font-weight: lighter;
-}
-
-.password-box i{
-    position:absolute;
-    right:22px;
-    top:50%;
-    transform:translateY(-50%);
-    color:#b0b4bf;
-    cursor:pointer;
-    margin-bottom: 1%;
-}
-
-.terms{
-    color:#c0c4cf;
-    font-size:14px;
-    line-height:1.6;
-    margin:20px 0;
-}
-
-.terms a{
-    color:white;
-    font-weight:600;
-}
-
-.links{
-    display:flex;
-    justify-content:space-between;
-    margin-bottom:25px;
-}
-
-.links a{
-    color:#4e7dff;
-    text-decoration:none;
-    font-size:15px;
-}
-
-button{
-    width:100%;
-    height:58px;
-    border:none;
-    border-radius:35px;
-    background:#5f87ff;
-    color:white;
-    font-size:22px;
-    font-weight:600;
-    cursor:pointer;
-    transition:.3s;
-}
-
-button:hover{
-    background:#4b73f0;
-}
-
-.social-login{
-    margin-top:30px;
-    text-align:center;
-    text-decoration: underline;
-}
-
-.social-login a{
-    color:white;
-    text-decoration:none;
-}
-
-.social-login span{
-    margin:0 10px;
-    color:#888;
-}
-
-.Logfooter{
-    margin-top:140px;
-    text-align:center;
-    background-color: #040507;
-    color:#ccd4e4;
-}
-
-/* Responsive */
-
-@media (max-width:500px){
-    .Logincontainer{
-        border-radius: 0%;
-    }
-
-    .logo h1{
-        font-size:36px;
-    }
-
-    .input-box input{
-        height:55px;
-        font-size:15px;
-    }
-
-    button{
-        height:48px;
-        font-size:18px;
-    }
-
-    .links{
-        font-size:14px;
-    }
-    .footer{
-        height: 30px;
-        border-radius: 20px;
-        background-color: #00071b;
-    }
-
-    .social-login{
-        font-size:14px;
-    }
+  .login-form > button {
+    height: 49px;
+  }
 }

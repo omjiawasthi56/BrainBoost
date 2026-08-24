@@ -13,12 +13,13 @@ body{
     justify-content:center;
     align-items:center;
     color:white;
+    
 }
 
 .Signcontainer{
-   background-color: black;
-    width:100%;
-    max-width:450px;
+   background-color: rgba(34, 37, 37, 0.982);
+    width:100vw;
+    /* max-width:450px; */
     /* border-radius: 20px; */
     padding:20px;
    
@@ -100,7 +101,7 @@ color: #3652a6;
 }
 
 .input-box input:focus{
-    border: 2px solid rgb(126, 155, 252);
+   
    border-radius: 50px;
    transition: .2s;
 

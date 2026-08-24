@@ -1,237 +1,273 @@
+/* =====================================================
+   NOTE VIEWER PAGE
+===================================================== */
+
 .noteViewerPage {
-  min-height: 100vh;
   width: 100vw;
-  background: #070812;
-
-  color: white;
-
+  height: 100vh;
   display: flex;
-
   flex-direction: column;
+  background: #444446;
+  overflow: hidden;
+  font-family: Inter, Arial, sans-serif;
 }
 
-/* =========================================
+
+/* =====================================================
    HEADER
-========================================= */
+===================================================== */
 
 .noteViewerHeader {
-  height: 78px;
-
-  background: #0f1221;
-
-  border-bottom: 1px solid #252a45;
-
+  min-height: 76px;
+  width: 100%;
   display: flex;
-
   align-items: center;
+  gap: 24px;
+  padding: 12px 24px;
 
-  padding: 0 25px;
+  background: #86868a;
+  border-bottom: 1px solid #e5e7eb;
 
-  gap: 20px;
-
+  box-sizing: border-box;
   z-index: 10;
 }
 
+
+/* =====================================================
+   BACK BUTTON
+===================================================== */
+
 .backNoteBtn {
-  border: none;
-
-  background: #191d31;
-
-  color: #aeb4d0;
-
-  border: 1px solid #292e4b;
-
-  border-radius: 10px;
-
-  height: 40px;
-
-  padding: 0 13px;
-
   display: flex;
-
   align-items: center;
-
   gap: 8px;
 
+  border: none;
+  background: #cccdcf;
+
+  color: #0c0d0e;
+
+  padding: 10px 14px;
+  border-radius: 10px;
+
+  font-size: 14px;
+  font-weight: 600;
+
   cursor: pointer;
+
+  transition: all 0.2s ease;
 }
 
 .backNoteBtn:hover {
-  color: white;
-
-  background: #202640;
+  background: #abafb7;
+  transform: translateX(-2px);
 }
 
-/* =========================================
-   TITLE
-========================================= */
+.backNoteBtn svg {
+  font-size: 18px;
+}
+
+
+/* =====================================================
+   VIEWER TITLE
+===================================================== */
 
 .viewerTitle {
-  flex: 1;
-
   display: flex;
-
   align-items: center;
-
   gap: 12px;
 
+  flex: 1;
   min-width: 0;
 }
 
 .viewerFileIcon {
-  width: 40px;
-  height: 40px;
-
-  flex-shrink: 0;
-
-  border-radius: 10px;
-
-  background: rgba(
-    109,
-    97,
-    255,
-    0.12
-  );
-
-  color: #8277ff;
+  width: 44px;
+  height: 44px;
 
   display: flex;
-
   align-items: center;
   justify-content: center;
 
-  font-size: 20px;
+  background: #eef2ff;
+  color: #6366f1;
+
+  border-radius: 12px;
+
+  flex-shrink: 0;
+}
+
+.viewerFileIcon svg {
+  font-size: 23px;
+}
+
+.viewerTitle > div:last-child {
+  min-width: 0;
 }
 
 .viewerTitle h1 {
-  font-size: 15px;
-
   margin: 0;
 
+  font-size: 18px;
+  font-weight: 700;
+
+  color: #111827;
+
   white-space: nowrap;
-
   overflow: hidden;
-
   text-overflow: ellipsis;
 }
 
 .viewerTitle p {
   margin: 4px 0 0;
 
-  color: #707792;
-
-  font-size: 11px;
+  font-size: 13px;
+  color: #2a2a2c;
 
   white-space: nowrap;
-
   overflow: hidden;
-
   text-overflow: ellipsis;
 }
 
-/* =========================================
-   ACTIONS
-========================================= */
+
+/* =====================================================
+   ACTION BUTTONS
+===================================================== */
 
 .viewerActions {
   display: flex;
-
-  gap: 8px;
+  align-items: center;
+  gap: 10px;
 }
 
-.viewerActions a {
-  height: 39px;
 
-  padding: 0 13px;
+/* Common button style */
 
-  border-radius: 9px;
+.viewerActions button {
+  border: none;
+  cursor: pointer;
 
   display: flex;
-
   align-items: center;
+  justify-content: center;
 
   gap: 7px;
 
-  text-decoration: none;
+  padding: 10px 15px;
 
-  font-size: 13px;
+  border-radius: 9px;
 
+  font-size: 14px;
   font-weight: 600;
+
+  transition: all 0.2s ease;
 }
+
+
+/* Open */
 
 .viewerOpenBtn {
-  background: #191d31;
-
-  border: 1px solid #292e4b;
-
-  color: #aeb4d0;
+  background: #eef2ff;
+  color: #4f46e5;
 }
 
-.viewerDownloadBtn {
-  background: #6d61ff;
+.viewerOpenBtn:hover {
+  background: #e0e7ff;
+  transform: translateY(-1px);
+}
 
+
+/* Download */
+
+.viewerDownloadBtn {
+  background: #4f46e5;
   color: white;
 }
 
-/* =========================================
-   PDF
-========================================= */
+.viewerDownloadBtn:hover {
+  background: #4338ca;
+  transform: translateY(-1px);
+
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+}
+
+
+/* =====================================================
+   PDF VIEWER CONTAINER
+===================================================== */
 
 .pdfViewerContainer {
   flex: 1;
 
+  width: 100%;
+
   padding: 18px;
 
+  box-sizing: border-box;
+
   display: flex;
-
   justify-content: center;
+  align-items: stretch;
 
-  background: #070812;
+  background: #909193;
+
+  overflow: hidden;
 }
+
+
+/* =====================================================
+   PDF IFRAME
+===================================================== */
 
 .pdfViewer {
   width: 100%;
+  height: 100%;
 
-  max-width: 1200px;
+  border: none;
 
-  height: calc(100vh - 114px);
+  border-radius: 10px;
 
-  border: 1px solid #292e4b;
+  background: #ffffff;
 
-  border-radius: 12px;
-
-  background: white;
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.08);
 }
 
-/* =========================================
+
+/* =====================================================
    LOADING
-========================================= */
+===================================================== */
 
 .noteViewerLoading {
-  min-height: 100vh;
-
-  background: #070812;
-
-  color: #858ca8;
+  width: 100%;
+  height: 100vh;
 
   display: flex;
-
-  align-items: center;
-
-  justify-content: center;
-
   flex-direction: column;
 
-  gap: 15px;
+  align-items: center;
+  justify-content: center;
+
+  background: #f5f7fb;
+
+  color: #4b5563;
 }
 
+.noteViewerLoading p {
+  margin-top: 16px;
+
+  font-size: 15px;
+}
+
+
+/* Spinner */
+
 .viewerSpinner {
-  width: 38px;
-  height: 38px;
+  width: 42px;
+  height: 42px;
 
-  border: 3px solid #282d48;
-
-  border-top-color: #756aff;
+  border: 4px solid #e5e7eb;
+  border-top: 4px solid #4f46e5;
 
   border-radius: 50%;
 
@@ -244,46 +280,282 @@
   }
 }
 
-/* =========================================
-   RESPONSIVE
-========================================= */
 
-@media (max-width: 700px) {
+/* =====================================================
+   ERROR PAGE
+===================================================== */
+
+.noteViewerError {
+  width: 100%;
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  box-sizing: border-box;
+
+  background: #f8fafc;
+
+  text-align: center;
+}
+
+.noteViewerError > svg {
+  width: 52px;
+  height: 52px;
+
+  color: #ef4444;
+
+  margin-bottom: 14px;
+}
+
+.noteViewerError h2 {
+  margin: 0 0 8px;
+
+  font-size: 22px;
+
+  color: #111827;
+}
+
+.noteViewerError p {
+  max-width: 500px;
+
+  margin: 0 0 20px;
+
+  color: #6b7280;
+
+  font-size: 14px;
+}
+
+
+/* Error back button */
+
+.noteViewerError button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  border: none;
+
+  background: #4f46e5;
+  color: white;
+
+  padding: 11px 17px;
+
+  border-radius: 9px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.noteViewerError button:hover {
+  background: #4338ca;
+  transform: translateY(-1px);
+}
+
+
+/* =====================================================
+   PDF ERROR
+===================================================== */
+
+.pdfError {
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  background: white;
+
+  border-radius: 10px;
+
+  text-align: center;
+}
+
+.pdfError svg {
+  width: 50px;
+  height: 50px;
+
+  color: #9ca3af;
+
+  margin-bottom: 12px;
+}
+
+.pdfError h2 {
+  margin: 0 0 8px;
+
+  color: #374151;
+}
+
+.pdfError p {
+  margin: 0;
+
+  color: #6b7280;
+}
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 900px) {
+
   .noteViewerHeader {
-    height: auto;
+    gap: 14px;
+    padding: 10px 16px;
+  }
 
-    min-height: 70px;
+  .viewerTitle h1 {
+    font-size: 16px;
+  }
 
+  .viewerTitle p {
+    font-size: 12px;
+  }
+
+  .viewerActions button {
+    padding: 9px 11px;
+  }
+
+  .viewerActions button svg {
+    font-size: 17px;
+  }
+
+  .viewerActions button {
+    font-size: 0;
+  }
+
+  .viewerActions button svg {
+    margin: 0;
+  }
+
+  .pdfViewerContainer {
     padding: 12px;
+  }
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+
+  .noteViewerHeader {
+    min-height: auto;
+
+    padding: 10px;
+
+    gap: 10px;
 
     flex-wrap: wrap;
+  }
+
+
+  /* Back button */
+
+  .backNoteBtn {
+    padding: 8px 10px;
   }
 
   .backNoteBtn span {
     display: none;
   }
 
+
+  /* Title */
+
   .viewerTitle {
-    min-width: 150px;
+    flex: 1;
+
+    gap: 8px;
   }
+
+  .viewerFileIcon {
+    width: 38px;
+    height: 38px;
+
+    border-radius: 9px;
+  }
+
+  .viewerFileIcon svg {
+    font-size: 20px;
+  }
+
+  .viewerTitle h1 {
+    font-size: 14px;
+  }
+
+  .viewerTitle p {
+    font-size: 11px;
+  }
+
+
+  /* Actions */
 
   .viewerActions {
     width: 100%;
+
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 8px;
   }
 
-  .viewerActions a {
+  .viewerActions button {
     flex: 1;
 
-    justify-content: center;
+    font-size: 13px;
+
+    padding: 9px 10px;
   }
 
+  .viewerActions button svg {
+    font-size: 16px;
+  }
+
+
+  /* PDF */
+
   .pdfViewerContainer {
-    padding: 8px;
+    padding: 6px;
   }
 
   .pdfViewer {
-    height: calc(100vh - 140px);
-
-    border-radius: 8px;
+    border-radius: 6px;
   }
+}
+
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 380px) {
+
+  .viewerTitle h1 {
+    font-size: 13px;
+  }
+
+  .viewerTitle p {
+    font-size: 10px;
+  }
+
+  .viewerActions button {
+    font-size: 12px;
+    padding: 8px;
+  }
+
 }

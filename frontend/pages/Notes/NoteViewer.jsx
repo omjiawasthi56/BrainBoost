@@ -19,11 +19,19 @@ export default function NoteViewer() {
   const navigate = useNavigate();
 
   const [note, setNote] = useState(null);
+  const [pdfUrl, setPdfUrl] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   useEffect(() => {
     fetchNote();
+
+    // Cleanup Blob URL
+    return () => {
+      if (pdfUrl) {
+        URL.revokeObjectURL(pdfUrl);
+      }
+    };
   }, [id]);
 
   const fetchNote = async () => {
@@ -38,6 +46,10 @@ export default function NoteViewer() {
         return;
       }
 
+      // ==========================================
+      // 1. GET NOTE INFORMATION
+      // ==========================================
+
       const response = await axios.get(
         `${API_URL}/notes/${id}`,
         {
@@ -47,86 +59,160 @@ export default function NoteViewer() {
         }
       );
 
-      if (response.data.success) {
-        setNote(response.data.note);
-      } else {
+      if (!response.data.success) {
         throw new Error(
           response.data.message || "Unable to load note"
         );
       }
+
+      const noteData = response.data.note;
+
+      setNote(noteData);
+
+      // ==========================================
+      // 2. GET PDF FROM PROTECTED BACKEND ROUTE
+      // ==========================================
+
+      const pdfResponse = await axios.get(
+        `${API_URL}/notes/view/${id}`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+
+          // VERY IMPORTANT
+          responseType: "blob",
+        }
+      );
+
+      // ==========================================
+      // 3. CREATE BROWSER BLOB URL
+      // ==========================================
+
+      const blob = new Blob(
+        [pdfResponse.data],
+        {
+          type: "application/pdf",
+        }
+      );
+
+      const objectUrl = URL.createObjectURL(blob);
+
+      setPdfUrl(objectUrl);
+
     } catch (error) {
-      console.error("Note Viewer Error:", error);
+      console.error(
+        "Note Viewer Error:",
+        error
+      );
 
       setError(
         error.response?.data?.message ||
+          error.message ||
           "Unable to open this note."
       );
+
     } finally {
       setLoading(false);
     }
   };
 
-  // ============================
+  // ==========================================
   // LOADING
-  // ============================
+  // ==========================================
 
   if (loading) {
     return (
       <div className="noteViewerLoading">
+
         <div className="viewerSpinner"></div>
-        <p>Opening note...</p>
+
+        <p>
+          Opening note...
+        </p>
+
       </div>
     );
   }
 
-  // ============================
+  // ==========================================
   // ERROR
-  // ============================
+  // ==========================================
 
   if (error || !note) {
     return (
       <div className="noteViewerError">
+
         <FiAlertCircle />
 
-        <h2>Unable to open note</h2>
+        <h2>
+          Unable to open note
+        </h2>
 
         <p>
           {error || "Note not found."}
         </p>
 
         <button
-          onClick={() => navigate("/MyNotes")}
+          onClick={() =>
+            navigate("/MyNotes")
+          }
         >
           <FiArrowLeft />
           Back to My Notes
         </button>
+
       </div>
     );
   }
 
   // ==========================================
-  // CLOUDINARY URL
+  // DOWNLOAD FUNCTION
   // ==========================================
 
-const pdfUrl = `${API_URL}/notes/view/${note._id}`;
-  
-  console.log(pdfUrl)
-  
+  const downloadNote = () => {
+    if (!pdfUrl) return;
+
+    const link = document.createElement("a");
+
+    link.href = pdfUrl;
+
+    link.download =
+      note.originalName || "note.pdf";
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    document.body.removeChild(link);
+  };
 
   return (
     <div className="noteViewerPage">
 
-      {/* ================= HEADER ================= */}
+      {/* ======================================
+          HEADER
+      ====================================== */}
 
       <header className="noteViewerHeader">
 
+        {/* BACK */}
+
         <button
           className="backNoteBtn"
-          onClick={() => navigate("/MyNotes")}
+          onClick={() =>
+            navigate("/MyNotes")
+          }
         >
           <FiArrowLeft />
-          <span>My Notes</span>
+
+          <span>
+            My Notes
+          </span>
         </button>
+
+
+        {/* TITLE */}
 
         <div className="viewerTitle">
 
@@ -135,7 +221,10 @@ const pdfUrl = `${API_URL}/notes/view/${note._id}`;
           </div>
 
           <div>
-            <h1>{note.title}</h1>
+
+            <h1>
+              {note.title}
+            </h1>
 
             <p>
               {note.subject}
@@ -144,61 +233,86 @@ const pdfUrl = `${API_URL}/notes/view/${note._id}`;
                 ? ` • ${note.originalName}`
                 : ""}
             </p>
+
           </div>
 
         </div>
 
+
+        {/* ACTIONS */}
+
         <div className="viewerActions">
 
-          {/* OPEN ORIGINAL */}
-          <a
-            href={pdfUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+          {/* OPEN IN NEW TAB */}
+
+          <button
             className="viewerOpenBtn"
+            onClick={() => {
+
+              if (pdfUrl) {
+                window.open(
+                  pdfUrl,
+                  "_blank",
+                  "noopener,noreferrer"
+                );
+              }
+
+            }}
           >
             <FiExternalLink />
             Open
-          </a>
+          </button>
+
 
           {/* DOWNLOAD */}
-          <a
-            href={pdfUrl}
+
+          <button
             className="viewerDownloadBtn"
-            target="_blank"
-            rel="noopener noreferrer"
+            onClick={downloadNote}
           >
             <FiDownload />
             Download
-          </a>
+          </button>
 
         </div>
 
       </header>
 
 
-      {/* ================= PDF ================= */}
+      {/* ======================================
+          PDF VIEWER
+      ====================================== */}
 
-   <main className="pdfViewerContainer">
-  {pdfUrl ? (
-    <iframe
-      src={pdfUrl}
-      title={note.title}
-      className="pdfViewer"
-      frameBorder="0"
-    />
-  ) : (
-    <div className="pdfError">
-      <FiFileText />
+      <main className="pdfViewerContainer">
 
-      <h2>PDF unavailable</h2>
+        {pdfUrl ? (
 
-      <p>
-        This note does not have a valid file URL.
-      </p>
-    </div>
-  )}
-</main>
+          <iframe
+            src={pdfUrl}
+            title={note.title}
+            className="pdfViewer"
+            frameBorder="0"
+          />
+
+        ) : (
+
+          <div className="pdfError">
+
+            <FiFileText />
+
+            <h2>
+              PDF unavailable
+            </h2>
+
+            <p>
+              Unable to load PDF.
+            </p>
+
+          </div>
+
+        )}
+
+      </main>
 
     </div>
   );
