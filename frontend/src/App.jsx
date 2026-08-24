@@ -16,7 +16,7 @@ import MyNotes from "../pages/Notes/myNotes"
 import NoteViewer from "../pages/Notes/NoteViewer";
 
 
-import Chatbot from "../Chatbot/components/Chatbot";
+import Chatbot from "../Chatbot/components/Chatbot.jsx";
 
 import QuizSetup from "../Quiz/QuizSetup";
 import QuizPage from "../Quiz/QuizPage";
