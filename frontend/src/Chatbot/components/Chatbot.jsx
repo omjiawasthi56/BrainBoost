@@ -8,7 +8,7 @@ import ChatMessages from "./ChatMessages";
 import ChatInput from "./ChatInput";
 
 import axios from "axios";
-import "../Css/ChatBot.css";
+import "../Css/Chatbot.css";
 
 export default function Chatbot() {
 const [isSidebarOpen, setIsSidebarOpen] = useState(true);

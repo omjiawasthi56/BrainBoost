@@ -1,4 +1,4 @@
-import "../css/Header.css";
+import "../Css/Header.css";
 import { FiMenu } from "react-icons/fi";
 
 export default function Header({ toggleSidebar, onNewChat }) {

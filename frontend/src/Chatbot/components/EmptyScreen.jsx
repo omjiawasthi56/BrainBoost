@@ -1,4 +1,4 @@
-import "../css/EmptyScreen.css";
+import "../Css/EmptyScreen.css";
 
 export default function EmptyScreen(){
 
