@@ -125,6 +125,9 @@ function LogoutF(){
       </>
         ):(
       <>
+        <Link to="/Profile" onClick={() => setMenuOpen(false)}>
+          My Profile   
+        </Link>
         <Link to="/" onClick={() => setMenuOpen(false)}>
           Dashboard
         </Link>
