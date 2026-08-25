@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import "../Quiz/QuizCss/QuizChoice.css";
+import "./QuizCss/QuizChoice.css";
 
 export default function QuizChoice() {
 

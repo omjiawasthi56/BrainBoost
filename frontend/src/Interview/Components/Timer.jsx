@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import "./../InterviewCss/Timer.css";
+import "../InterviewCss/Timer.css";
 
 export default function Timer({
 

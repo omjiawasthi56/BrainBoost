@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import "./../InterviewCss/AnswerBox.css";
+import "../InterviewCss/AnswerBox.css";
 
 export default function AnswerBox({
 

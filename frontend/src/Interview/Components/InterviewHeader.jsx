@@ -1,4 +1,4 @@
-import "./../InterviewCss/InterviewHeader.css";
+import "../InterviewCss/InterviewHeader.css";
 
 export default function InterviewHeader({
 

@@ -3,36 +3,36 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
-import Login from "/pages/Login";
-import SignUp from "/pages/SignUp"
+import Login from "../src/pages/Login.jsx";
+import SignUp from "../src/pages/SignUp.jsx"
 
-import Home from "/pages/Home";
-import Profile from "../pages/Profile";
+import Home from "../src/pages/Home";
+import Profile from "../src/pages/Profile";
 import { useState ,useEffect} from "react";
 import axios from "axios";
-import EditProfile from "../Component/EditProfile";
-import NotesUpload from "../pages/Notes/NotesUpload"
-import MyNotes from "../pages/Notes/myNotes"
-import NoteViewer from "../pages/Notes/NoteViewer";
+import EditProfile from "../src/Component/EditProfile.jsx"
+import NotesUpload from "../src/pages/Notes/NotesUpload.jsx"
+import MyNotes from "../src/pages/Notes/myNotes.jsx"
+import NoteViewer from "../src/pages/Notes/NoteViewer.jsx";
 
 
-import Chatbot from "../Chatbot/components/Chatbot.jsx";
+import Chatbot from "../src/Chatbot/components/Chatbot.jsx";
 
-import QuizSetup from "../Quiz/QuizSetup";
-import QuizPage from "../Quiz/QuizPage";
-import QuizResult from "../Quiz/QuizResult";
-import QuizChoice from "../Quiz/QuizChoice";
+import QuizSetup from "../src/Quiz/QuizSetup.jsx"
+import QuizPage from "../src/Quiz/QuizPage.jsx";
+import QuizResult from "../src/Quiz/QuizResult.jsx";
+import QuizChoice from "../src/Quiz/QuizChoice.jsx";
 
-import InterviewSetup from "../Interview/InterviewSetup"
-import InterviewPlay from "../Interview/InterviewPlay"
-import InterviewResult from "../Interview/InterviewResult"
+import InterviewSetup from "../src/Interview/InterviewSetup.jsx"
+import InterviewPlay from "../src/Interview/InterviewPlay.jsx"
+import InterviewResult from "../src/Interview/InterviewResult.jsx"
 
-import Aicoachdashboard from "../AICoach/Aicoachdashboard"
-import StudyPlan from "../AICoach/StudyPlan"
-import AICoachChat from "../AICoach/AICoachChat"
-import WeaknessDetection from "../AICoach/WeaknessDetection"
+import Aicoachdashboard from "../src/AICoach/Aicoachdashboard.jsx"
+import StudyPlan from "../src/AICoach/StudyPlan.jsx"
+import AICoachChat from "../src/AICoach/AICoachChat.jsx"
+import WeaknessDetection from "../src/AICoach/WeaknessDetection.jsx"
 
-import ProgressTracking from "../ProgressTracking/ProgressTracking"
+import ProgressTracking from "../src/ProgressTracking/ProgressTracking.jsx"
 
 
 // import { useNavigate } from "react-router-dom";

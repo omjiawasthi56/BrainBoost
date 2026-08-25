@@ -1,4 +1,4 @@
-import "./../InterviewCss/FeedbackCard.css";
+import "../InterviewCss/FeedbackCard.css";
 
 export default function FeedbackCard({ feedback }) {
 

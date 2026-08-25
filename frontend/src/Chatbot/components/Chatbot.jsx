@@ -1,11 +1,11 @@
 import { useState , useEffect } from "react";
 import { toast } from "react-toastify";
 
-import Sidebar from "../components/Sidebar";
-import Header from "../components/Header";
-import EmptyScreen from "../components/EmptyScreen";
-import ChatMessages from "../components/ChatMessages";
-import ChatInput from "../components//ChatInput";
+import Sidebar from "./Sidebar";
+import Header from "./Header";
+import EmptyScreen from "./EmptyScreen";
+import ChatMessages from "./ChatMessages";
+import ChatInput from "./ChatInput";
 
 import axios from "axios";
 import "../Css/ChatBot.css";

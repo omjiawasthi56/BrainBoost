@@ -1,8 +1,8 @@
-import "../Component/EditProfile.css"
+import SignUp from "../pages/SignUp.jsx";
+import "./EditProfile.css"
 import { useState ,useEffect} from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
-import SignUp from "../pages/SignUp";
 
 
 export default function EditProfile({fetchUser,user}){

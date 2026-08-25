@@ -1,5 +1,5 @@
 import "./SignUp.css"
-import Login from "/pages/Login"
+import Login from "../pages/Login"
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import axios  from "axios"

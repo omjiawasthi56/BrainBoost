@@ -1,4 +1,4 @@
-import "./../InterviewCss/ProgressBar.css";
+import "../InterviewCss/ProgressBar.css";
 
 export default function ProgressBar({
 

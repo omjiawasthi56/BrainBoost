@@ -1,6 +1,6 @@
 import axios from "axios";
 import { toast } from "react-toastify";
-import "./../InterviewCss/BottomActions.css";
+import "../InterviewCss/BottomActions.css";
 
 const API = "https://brainboost-backend-xh86.onrender.com";
 

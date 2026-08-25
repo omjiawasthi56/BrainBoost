@@ -1,5 +1,5 @@
 import "./Login.css"
-import SignUp from "/pages/SignUp"
+import SignUp from "../pages/SignUp"
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { Email } from "@mui/icons-material";

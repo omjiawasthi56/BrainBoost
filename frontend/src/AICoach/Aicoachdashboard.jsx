@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import "../AICoach/Aicoachdashboard.css";
+import "./Aicoachdashboard.css";
 
 const API = " https://brainboost-backend-xh86.onrender.com";
 

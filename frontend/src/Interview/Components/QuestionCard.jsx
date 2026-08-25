@@ -1,4 +1,4 @@
-import "./../InterviewCss/QuestionCard.css";
+import "../InterviewCss/QuestionCard.css";
 
 export default function QuestionCard({
 

@@ -1,8 +1,8 @@
 import { useEffect } from "react";
 import { toast } from "react-toastify";
 
-import useSpeechRecognition from "../Components/Hooks/useSpeechRecognition";
-import useSpeechSynthesis from "../Components/Hooks/useSpeechSynthesis";
+import useSpeechRecognition from "./Hooks/useSpeechRecognition";
+import useSpeechSynthesis from "./Hooks/useSpeechSynthesis";
 
 export default function VoiceControls({
     answer,
